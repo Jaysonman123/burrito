@@ -366,155 +366,153 @@ export default function App() {
   return (
     <div className="h-dvh w-full flex overflow-hidden font-semibold">
       {/* Mobile backdrop */}
-      {isSidebarOpen && (
-        <div
-          onClick={() => setIsSidebarOpen(false)}
-          className="fixed inset-0 z-40 bg-black/50 md:hidden"
-        />
-      )}
+      <div
+        onClick={() => setIsSidebarOpen(false)}
+        className={`toon-backdrop fixed inset-0 z-40 bg-black/50 md:hidden ${isSidebarOpen ? '' : 'is-closed'}`}
+      />
 
       {/* ================= SIDEBAR ================= */}
-      {isSidebarOpen && (
-        <aside className="toon-sidebar fixed md:static inset-y-0 left-0 z-50 flex flex-col w-72 shrink-0">
-          <div className="flex items-center justify-between p-4">
-            <div className="flex items-center gap-2">
-              <MascotFace className="w-12 h-12" />
-              <span className="font-toon text-3xl">Burrito</span>
-            </div>
-            <button
-              onClick={() => setIsSidebarOpen(false)}
-              className="p-2 rounded-xl"
-              title="Close sidebar"
-              aria-label="Close sidebar"
-            >
-              <PanelLeftClose className="w-5 h-5 hidden md:block" strokeWidth={2.5} />
-              <X className="w-6 h-6 md:hidden" strokeWidth={3} />
-            </button>
+      {/* Stays in the page while closed so it can slide both ways */}
+      <aside className={`toon-sidebar ${isSidebarOpen ? '' : 'is-closed'} fixed md:static inset-y-0 left-0 z-50 flex flex-col w-72 shrink-0`}>
+        <div className="flex items-center justify-between p-4">
+          <div className="flex items-center gap-2">
+            <MascotFace className="w-12 h-12" />
+            <span className="font-toon text-3xl">Burrito</span>
           </div>
+          <button
+            onClick={() => setIsSidebarOpen(false)}
+            className="p-2 rounded-xl"
+            title="Close sidebar"
+            aria-label="Close sidebar"
+          >
+            <PanelLeftClose className="w-5 h-5 hidden md:block" strokeWidth={2.5} />
+            <X className="w-6 h-6 md:hidden" strokeWidth={3} />
+          </button>
+        </div>
 
-          <div className="px-4 pb-4">
-            <button
-              onClick={() => openChat(null)}
-              className="toon-btn bg-tomato w-full py-2.5 font-toon text-xl"
-            >
-              <Plus className="w-5 h-5" strokeWidth={3.5} />
-              New chat
-            </button>
-          </div>
+        <div className="px-4 pb-4">
+          <button
+            onClick={() => openChat(null)}
+            className="toon-btn bg-tomato w-full py-2.5 font-toon text-xl"
+          >
+            <Plus className="w-5 h-5" strokeWidth={3.5} />
+            New chat
+          </button>
+        </div>
 
-          <div className="flex-1 overflow-y-auto px-4 py-1 space-y-1.5 scrollbar-thin">
-            <h2 className="font-toon text-lg px-1">Your chats</h2>
+        <div className="flex-1 overflow-y-auto px-4 py-1 space-y-1.5 scrollbar-thin">
+          <h2 className="font-toon text-lg px-1">Your chats</h2>
 
-            {sessions.length === 0 ? (
-              <p className="px-1 text-sm">Nothing here yet. Say hi to Burrito!</p>
-            ) : (
-              sessions.map((session) => {
-                const isActive = activeSessionId === session.id;
-                if (renaming?.id === session.id) {
-                  return (
-                    <input
-                      key={session.id}
-                      autoFocus
-                      value={renaming.title}
-                      onFocus={(e) => e.target.select()}
-                      onChange={(e) => setRenaming({ id: session.id, title: e.target.value })}
-                      onBlur={handleSaveRename}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter') handleSaveRename();
-                        if (e.key === 'Escape') setRenaming(null);
-                      }}
-                      aria-label="Chat name"
-                      className="toon-session is-active w-full px-3 py-2 text-sm font-bold"
-                    />
-                  );
-                }
+          {sessions.length === 0 ? (
+            <p className="px-1 text-sm">Nothing here yet. Say hi to Burrito!</p>
+          ) : (
+            sessions.map((session) => {
+              const isActive = activeSessionId === session.id;
+              if (renaming?.id === session.id) {
                 return (
-                  <div
+                  <input
                     key={session.id}
-                    className={`toon-session flex items-center text-sm ${isActive ? 'is-active' : ''}`}
-                  >
-                    <button
-                      onClick={() => openChat(session.id)}
-                      aria-current={isActive ? 'true' : undefined}
-                      className="flex flex-1 items-center gap-2.5 min-w-0 pl-3 py-2.5 text-left font-bold rounded-xl"
-                    >
-                      <MessageSquare className="w-4 h-4 shrink-0" strokeWidth={2.75} />
-                      <span className="truncate">{session.title}</span>
-                    </button>
-                    <button
-                      onClick={() => setRenaming({ id: session.id, title: session.title })}
-                      className="p-2 shrink-0 rounded-xl opacity-60 hover:opacity-100 focus-visible:opacity-100"
-                      title="Rename chat"
-                      aria-label={`Rename chat: ${session.title}`}
-                    >
-                      <Pencil className="w-4 h-4" strokeWidth={2.5} />
-                    </button>
-                    <button
-                      onClick={() => handleDeleteSession(session.id)}
-                      className="p-2 mr-1 shrink-0 rounded-xl opacity-60 hover:opacity-100 focus-visible:opacity-100"
-                      title="Delete chat"
-                      aria-label={`Delete chat: ${session.title}`}
-                    >
-                      <Trash2 className="w-4 h-4" strokeWidth={2.5} />
-                    </button>
-                  </div>
+                    autoFocus
+                    value={renaming.title}
+                    onFocus={(e) => e.target.select()}
+                    onChange={(e) => setRenaming({ id: session.id, title: e.target.value })}
+                    onBlur={handleSaveRename}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') handleSaveRename();
+                      if (e.key === 'Escape') setRenaming(null);
+                    }}
+                    aria-label="Chat name"
+                    className="toon-session is-active w-full px-3 py-2 text-sm font-bold"
+                  />
                 );
-              })
-            )}
-          </div>
+              }
+              return (
+                <div
+                  key={session.id}
+                  className={`toon-session flex items-center text-sm ${isActive ? 'is-active' : ''}`}
+                >
+                  <button
+                    onClick={() => openChat(session.id)}
+                    aria-current={isActive ? 'true' : undefined}
+                    className="flex flex-1 items-center gap-2.5 min-w-0 pl-3 py-2.5 text-left font-bold rounded-xl"
+                  >
+                    <MessageSquare className="w-4 h-4 shrink-0" strokeWidth={2.75} />
+                    <span className="truncate">{session.title}</span>
+                  </button>
+                  <button
+                    onClick={() => setRenaming({ id: session.id, title: session.title })}
+                    className="p-2 shrink-0 rounded-xl opacity-60 hover:opacity-100 focus-visible:opacity-100"
+                    title="Rename chat"
+                    aria-label={`Rename chat: ${session.title}`}
+                  >
+                    <Pencil className="w-4 h-4" strokeWidth={2.5} />
+                  </button>
+                  <button
+                    onClick={() => handleDeleteSession(session.id)}
+                    className="p-2 mr-1 shrink-0 rounded-xl opacity-60 hover:opacity-100 focus-visible:opacity-100"
+                    title="Delete chat"
+                    aria-label={`Delete chat: ${session.title}`}
+                  >
+                    <Trash2 className="w-4 h-4" strokeWidth={2.5} />
+                  </button>
+                </div>
+              );
+            })
+          )}
+        </div>
 
-          <div className="p-4 space-y-3">
-            {sessions.length > 0 && (
-              <button
-                onClick={handleClearAllSessions}
-                className="w-full flex items-center gap-2.5 px-2 py-1.5 text-sm font-bold rounded-xl hover:underline underline-offset-4"
-              >
-                <Trash2 className="w-4 h-4" strokeWidth={2.5} />
-                Clear all chats
-              </button>
-            )}
-            <button onClick={toggleTheme} className="toon-btn w-full py-2 text-base font-extrabold">
-              {isDark ? (
-                <Sun className="w-5 h-5" strokeWidth={2.75} />
-              ) : (
-                <Moon className="w-5 h-5" strokeWidth={2.75} />
-              )}
-              {isDark ? 'Switch to day' : 'Switch to night'}
+        <div className="p-4 space-y-3">
+          {sessions.length > 0 && (
+            <button
+              onClick={handleClearAllSessions}
+              className="w-full flex items-center gap-2.5 px-2 py-1.5 text-sm font-bold rounded-xl hover:underline underline-offset-4"
+            >
+              <Trash2 className="w-4 h-4" strokeWidth={2.5} />
+              Clear all chats
             </button>
-            <p className="text-center text-xs font-bold">Made by {CREATOR}</p>
-          </div>
-        </aside>
-      )}
+          )}
+          <button onClick={toggleTheme} className="toon-btn w-full py-2 text-base font-extrabold">
+            {isDark ? (
+              <Sun className="w-5 h-5" strokeWidth={2.75} />
+            ) : (
+              <Moon className="w-5 h-5" strokeWidth={2.75} />
+            )}
+            {isDark ? 'Switch to day' : 'Switch to night'}
+          </button>
+          <p className="text-center text-xs font-bold">Made by {CREATOR}</p>
+        </div>
+      </aside>
 
       {/* ================= MAIN ================= */}
       <div className="flex-1 flex flex-col min-w-0">
-        {(!isSidebarOpen || messages.length > 0) && (
-          <header className="flex items-center gap-3 px-4 h-16 shrink-0 border-b-[3px] border-[var(--ink)]">
-            {!isSidebarOpen && (
-              <button
-                onClick={() => setIsSidebarOpen(true)}
-                className="toon-btn w-10 h-10 shrink-0 -mt-1"
-                title="Open sidebar"
-                aria-label="Open sidebar"
-              >
-                <PanelLeft className="w-5 h-5" strokeWidth={2.75} />
-              </button>
-            )}
-            <span className="font-toon text-xl truncate flex-1">
-              {activeSession?.title || 'Burrito'}
-            </span>
-            {!isSidebarOpen && messages.length > 0 && (
-              <button
-                onClick={() => openChat(null)}
-                className="toon-btn bg-tomato w-10 h-10 shrink-0 -mt-1"
-                title="New chat"
-                aria-label="New chat"
-              >
-                <Plus className="w-5 h-5" strokeWidth={3.5} />
-              </button>
-            )}
-          </header>
-        )}
+        {/* On phones the menu slides over the page, so the header behind it stays put */}
+        <header
+          className={`flex items-center gap-3 px-4 h-16 shrink-0 border-b-[3px] border-[var(--ink)] ${
+            isSidebarOpen && messages.length === 0 ? 'md:hidden' : ''
+          }`}
+        >
+          <button
+            onClick={() => setIsSidebarOpen(true)}
+            className={`toon-btn w-10 h-10 shrink-0 -mt-1 ${isSidebarOpen ? 'md:hidden' : ''}`}
+            title="Open sidebar"
+            aria-label="Open sidebar"
+          >
+            <PanelLeft className="w-5 h-5" strokeWidth={2.75} />
+          </button>
+          <span className="font-toon text-xl truncate flex-1">
+            {activeSession?.title || 'Burrito'}
+          </span>
+          {messages.length > 0 && (
+            <button
+              onClick={() => openChat(null)}
+              className={`toon-btn bg-tomato w-10 h-10 shrink-0 -mt-1 ${isSidebarOpen ? 'md:hidden' : ''}`}
+              title="New chat"
+              aria-label="New chat"
+            >
+              <Plus className="w-5 h-5" strokeWidth={3.5} />
+            </button>
+          )}
+        </header>
 
         <div className="relative flex-1 min-h-0">
           <Scene isDark={isDark} />

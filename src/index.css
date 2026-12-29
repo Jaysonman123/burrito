@@ -251,6 +251,30 @@ html.dark {
   .toon-sidebar {
     background: var(--side);
     border-right: 4px solid var(--ink);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      margin-left 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.3s;
+  }
+
+  /* Hidden (not just moved away) so closed menu buttons can't be focused */
+  .toon-sidebar.is-closed {
+    visibility: hidden;
+    transform: translateX(-100%);
+  }
+
+  @media (min-width: 768px) {
+    .toon-sidebar.is-closed {
+      transform: none;
+      margin-left: -18rem;
+    }
+  }
+
+  .toon-backdrop {
+    transition: opacity 0.3s ease-out, visibility 0.3s;
+  }
+
+  .toon-backdrop.is-closed {
+    opacity: 0;
+    visibility: hidden;
   }
 
   .toon-session {

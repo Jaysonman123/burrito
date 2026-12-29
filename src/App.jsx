@@ -127,10 +127,8 @@ export default function App() {
   // Saved chats: array of { id, title, messages, createdAt }
   const [sessions, setSessions] = useState(loadSessions);
 
-  // Open chat (null is the home screen). Kept per tab so a refresh stays in the same chat.
-  const [activeSessionId, setActiveSessionId] = useState(() =>
-    sessionStorage.getItem('burrito_active_chat')
-  );
+  // Open chat (null is the home screen, which is where every page load starts)
+  const [activeSessionId, setActiveSessionId] = useState(null);
 
   // Sidebar toggle state (open by default on desktop)
   const [isSidebarOpen, setIsSidebarOpen] = useState(() => !isMobile());
@@ -168,10 +166,8 @@ export default function App() {
     }
   }, [sessions]);
 
-  // Remember the open chat and put the cursor in the message box
+  // Put the cursor in the message box when a chat opens
   useEffect(() => {
-    if (activeSessionId) sessionStorage.setItem('burrito_active_chat', activeSessionId);
-    else sessionStorage.removeItem('burrito_active_chat');
     if (!isMobile()) textareaRef.current?.focus();
   }, [activeSessionId]);
 

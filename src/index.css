@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 @theme {
   --color-chat-bg: #0f172a;
@@ -78,7 +77,7 @@
 @layer utilities {
   .scrollbar-thin {
     scrollbar-width: thin;
-    scrollbar-color: #334155 transparent;
+    scrollbar-color: var(--ink) transparent;
   }
 
   .scrollbar-thin::-webkit-scrollbar {
@@ -130,5 +129,312 @@
   @keyframes slideUp {
     0% { transform: translateY(8px); opacity: 0; }
     100% { transform: translateY(0); opacity: 1; }
+  }
+}
+
+/* ================= CARTOON THEME ================= */
+:root {
+  --ink: #2a1a3e;
+  --text: #2a1a3e;
+  --text-soft: #5b4a70;
+  --sky: #93dcf5;
+  --cloud: #ffffff;
+  --paper: #ffffff;
+  --side: #ffd23f;
+  --side-item: #ffe894;
+  --hill-back: #ffb765;
+  --ground: #f78f4b;
+  --cactus: #57b947;
+  --on-color: #2a1a3e;
+  --tomato: #ff7a5c;
+  --lime: #9be04f;
+  --focus: #2a1a3e;
+}
+
+html.dark {
+  --ink: #130d2e;
+  --text: #fbf6ff;
+  --text-soft: #cdc6f2;
+  --sky: #34318a;
+  --cloud: #5a56b8;
+  --paper: #48449f;
+  --side: #282566;
+  --side-item: #3d3990;
+  --hill-back: #6a3f94;
+  --ground: #4c2b74;
+  --cactus: #2f8a68;
+  --focus: #ffe58a;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: 'Nunito', system-ui, sans-serif;
+    background-color: var(--sky);
+    color: var(--text);
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 3px dashed var(--focus);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .font-toon {
+    font-family: 'Lilita One', 'Nunito', system-ui, sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+
+  .font-code {
+    font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  }
+
+  .text-soft {
+    color: var(--text-soft);
+  }
+
+  /* Inked outline with a solid drop shadow */
+  .toon-box {
+    background: var(--paper);
+    border: 3px solid var(--ink);
+    border-radius: 22px;
+    box-shadow: 0 5px 0 var(--ink);
+  }
+
+  .toon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: var(--paper);
+    border: 3px solid var(--ink);
+    border-radius: 16px;
+    box-shadow: 0 4px 0 var(--ink);
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+
+  .toon-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 var(--ink);
+  }
+
+  .toon-btn:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--ink);
+  }
+
+  .toon-btn:disabled {
+    background: var(--side-item);
+    color: var(--text-soft);
+  }
+
+  .bg-tomato { background: var(--tomato); color: var(--on-color); }
+  .bg-lime { background: var(--lime); color: var(--on-color); }
+
+  .toon-title {
+    color: #fff;
+    -webkit-text-stroke: 9px var(--ink);
+    paint-order: stroke fill;
+    text-shadow: 0 5px 0 var(--ink);
+  }
+
+  .toon-sidebar {
+    background: var(--side);
+    border-right: 4px solid var(--ink);
+  }
+
+  .toon-session {
+    border: 3px solid transparent;
+    border-radius: 16px;
+  }
+
+  .toon-session:hover {
+    background: var(--side-item);
+  }
+
+  .toon-session.is-active {
+    background: var(--paper);
+    border-color: var(--ink);
+  }
+
+  /* Speech bubbles with an inked tail */
+  .bubble {
+    position: relative;
+    max-width: 100%;
+    padding: 0.75rem 1.1rem;
+    border: 3px solid var(--ink);
+    border-radius: 24px;
+    background: var(--paper);
+  }
+
+  .bubble::before {
+    content: '';
+    position: absolute;
+    top: 16px;
+    left: -10px;
+    width: 17px;
+    height: 17px;
+    background: inherit;
+    border: solid var(--ink);
+    border-width: 0 0 3px 3px;
+    border-bottom-left-radius: 4px;
+    transform: rotate(45deg);
+  }
+
+  .bubble-user {
+    background: var(--tomato);
+    color: var(--on-color);
+  }
+
+  .bubble-user::before {
+    left: auto;
+    right: -10px;
+    border-width: 3px 3px 0 0;
+    border-radius: 0 4px 0 0;
+  }
+
+  .toon-code {
+    overflow: hidden;
+    border: 3px solid var(--ink);
+    border-radius: 16px;
+    background: #241a45;
+    color: #f4efff;
+  }
+
+  .toon-code-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.25rem 0.5rem 0.25rem 1rem;
+    background: #ffd23f;
+    color: var(--on-color);
+    border-bottom: 3px solid var(--ink);
+    font-size: 0.875rem;
+  }
+
+  .toon-code-inline {
+    padding: 0.1rem 0.4rem;
+    border-radius: 7px;
+    background: var(--side-item);
+    font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+    font-size: 0.85em;
+    font-weight: 600;
+  }
+
+  .toon-rule {
+    border: 0;
+    border-top: 4px dotted var(--ink);
+    opacity: 0.45;
+  }
+
+  .mascot-body {
+    animation: mascot-bob 2.4s ease-in-out infinite;
+    transform-origin: 100px 215px;
+  }
+
+  .mascot-wave {
+    animation: mascot-wave 1.2s ease-in-out infinite alternate;
+    transform-origin: 151px 134px;
+  }
+
+  .mascot-eyes {
+    animation: mascot-blink 4.5s infinite;
+    transform-origin: 100px 106px;
+  }
+
+  .mascot-pupil {
+    transition: transform 0.12s ease-out;
+  }
+
+  .cloud {
+    position: absolute;
+    animation: cloud-drift 16s ease-in-out infinite alternate;
+  }
+
+  .cloud-slow {
+    animation-duration: 24s;
+    animation-direction: alternate-reverse;
+  }
+
+  .bubble-pop {
+    animation: bubble-pop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}
+
+@keyframes mascot-bob {
+  50% { transform: scale(1.03, 0.97); }
+}
+
+@keyframes mascot-wave {
+  from { transform: rotate(-6deg); }
+  to { transform: rotate(12deg); }
+}
+
+@keyframes mascot-blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.08); }
+}
+
+@keyframes cloud-drift {
+  from { transform: translateX(-14px); }
+  to { transform: translateX(34px); }
+}
+
+@keyframes bubble-pop {
+  from { transform: scale(0.9); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@layer components {
+  .toon-input {
+    flex: 1;
+    min-width: 0;
+    max-height: 180px;
+    padding: 0.65rem 0;
+    background: transparent;
+    font-size: 1rem;
+    line-height: 1.5;
+    resize: none;
+    outline: none;
+  }
+
+  .toon-input::placeholder {
+    color: var(--text-soft);
+    opacity: 1;
+  }
+
+  .toon-box:focus-within {
+    outline: 4px solid var(--lime);
+    outline-offset: 2px;
+  }
+
+  .toon-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 26px;
+    margin-top: 0.35rem;
+    padding: 0 0.6rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--paper) 80%, transparent);
+    font-size: 0.8rem;
+    font-weight: 700;
   }
 }
